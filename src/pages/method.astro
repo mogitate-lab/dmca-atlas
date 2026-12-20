@@ -1,0 +1,83 @@
+---
+import Base from '../layouts/Base.astro';
+import Table from '../components/Table.astro';
+import { SITE } from '../config.mjs';
+import { summary, dist, validation, groups, events, lastShort, Y1 } from '../lib/data.mjs';
+import { DEFS, RULES } from '../lib/industry-defs.mjs';
+import { n0, pct } from '../lib/fmt.mjs';
+const other = summary.counter + summary.retraction + summary.reversal;
+---
+<Base title="Method" description="How the notices in github/dmca are counted: definitions, name merging, repository counts, validation against GitHub's official CSV, and known limits.">
+  <h1>Method</h1>
+  <p class="lede">How the numbers on this site are produced, what is not counted, and how the counts were checked. {SITE.name} is independent of GitHub.</p>
+  <nav class="small" aria-label="On this page"><a href="#definitions">Definitions</a> · <a href="#names">Claimant names</a> · <a href="#other-kinds">Counter notices</a> · <a href="#repositories">Repositories</a> · <a href="#agents">Agents</a> · <a href="#industries">Industries</a> · <a href="#validation">Validation</a> · <a href="#limits">Limits</a> · <a href="#meaning">What a published notice means</a> · <a href="#rerun">Reproducing the numbers</a></nav>
+
+  <h2 id="definitions">Definitions</h2>
+  <ul class="notes">
+    <li><b>Notice.</b> One file in the public <a href={SITE.dmcaRepo}>github/dmca</a> repository that is a takedown notice. {n0(summary.notices)} files, {summary.first} to {summary.last}.</li>
+    <li><b>Date.</b> The date in the file name, which is the day GitHub published the notice. It is not the day the claimant sent it.</li>
+    <li><b>Claimant.</b> The party named in the file name, as read by the method below.</li>
+    <li><b>Through {lastShort}, {Y1}.</b> The repository was read at commit <code>{summary.data_commit}</code> ({summary.data_commit_date}); later notices are not included.</li>
+  </ul>
+
+  <h2 id="names">Claimant names</h2>
+  <ol class="notes">
+    <li>The name is taken from the file name that GitHub gave each notice (for example <code>2024-05-17-jetbrains.md</code>).</li>
+    <li>Spelling variants and numbering suffixes are merged by a script. This gives about {n0(Math.round(summary.names / 100) * 100)} distinct names; {n0(summary.names_single)} of them ({pct(summary.names_single, summary.names)}) appear once.</li>
+    <li>The {n0(summary.named_claimants)} names with the most notices were checked by hand and are shown by name. Each is a confirmed organization. Parent companies are shown only where a public source states the relationship; the source is linked on the claimant's page.</li>
+    <li>Names that are individuals, or products whose owner could not be confirmed, are not shown. They are combined in one line, "Individuals and unidentified products" ({n0(groups.individuals.n)} notices).</li>
+    <li>All remaining names are combined as "All other claimants" ({n0(groups.other.n)} notices, {n0(groups.other.names)} names). They are not checked by hand.</li>
+    <li>{n0(groups.unattributed.n)} notices ({pct(groups.unattributed.n, summary.notices)}) have a generic file name such as <code>source-code</code>. No claimant is read from them; they are shown as "Not attributable".</li>
+  </ol>
+  <p class="small muted">The four groups add up to all {n0(summary.notices)} notices: named claimants {n0(summary.named_notices)} + individuals and unidentified products {n0(groups.individuals.n)} + all other claimants {n0(groups.other.n)} + not attributable {n0(groups.unattributed.n)}.</p>
+
+  <h2 id="other-kinds">Counter notices, retractions and reversals</h2>
+  <p>These are counted separately from notices ({n0(other)} files: {n0(summary.counter)} counter notices, {n0(summary.retraction)} retractions, {n0(summary.reversal)} reversals). The type is read from words in the file name. On a claimant's page they are attributed through the name in the file, so they are the ones filed under that claimant's name. From January 2021 on, the count of these files differs from GitHub's official CSV by {Math.abs(validation.mine_other_kinds - validation.csv_other_kinds)} ({validation.mine_other_kinds} here, {validation.csv_other_kinds} in the CSV).</p>
+
+  <h2 id="repositories">Repositories</h2>
+  <ul class="notes">
+    <li>Notices are the main count. The repository count is a reference figure and is shown in grey.</li>
+    <li>For each notice, the repository count is the larger of two numbers: the number of distinct repository URLs written in the notice, and the number in GitHub's own annotation "processed against a network of N repositories". It is the number written in the notice, not necessarily the number of repositories GitHub disabled.</li>
+    <li><b>2022 onward only.</b> For 2022 to 2025 the yearly totals are within 3% of GitHub's official figures ({Object.entries(validation.repo_year_error_pct).map(([y, v]) => `${y}: ${v > 0 ? '+' : ''}${v}%`).join(', ')}). Before 2022 the notices were written differently and the same method undercounts by 19% to 63%, so those years are not shown.</li>
+    <li><b>Not countable.</b> {n0(summary.no_count)} notices ({pct(summary.no_count, summary.notices)}) have no countable repository URL (for example a Gist, an npm package or a notice without URLs). They add 0 to the repository figure.</li>
+    <li><b>Large notices.</b> Since 2022, {n0(dist.total_repos)} repositories were counted in {n0(dist.notices)} notices with a count. {n0(dist.single)} of those notices ({pct(dist.single, dist.notices)}) name one repository (median {dist.median}, 90th percentile {dist.p90}, 99th percentile {dist.p99}). {dist.ge1000} notices with 1,000 or more repositories account for {n0(dist.ge1000_repos)} ({pct(dist.ge1000_repos, dist.total_repos)}) of the total, and the single largest ({n0(dist.max)}) for {pct(dist.max, dist.total_repos)}. For this reason the repository view of the <a href="/timeline/">timeline</a> caps its color scale and lists large notices separately.</li>
+    <li><b>{events.windows[0].name}.</b> It filed {n0(events.windows[0].n)} notices from {events.windows[0].first} to {events.windows[0].last} that together name {n0(events.windows[0].repos)} repositories; no single one reached {n0(events.threshold)}. This is shown as a separate line under large notices.</li>
+  </ul>
+
+  <h2 id="agents">Agents</h2>
+  <p>Some notices are filed by agents (takedown services or law firms) for a rights holder. The file name usually carries the rights holder's name, and that name is used as it is. For files named after one agent (Attributor, 61 files), the rights holder is taken from the "Rights Holder" line of the notice. Claimant pages say when some notices were filed by agents.</p>
+
+  <h2 id="industries">Industries</h2>
+  <p>Industries are assigned only to the {n0(summary.named_claimants)} named organizations ({n0(summary.named_notices)} of {n0(summary.notices)} notices, {pct(summary.named_notices, summary.notices)}). The assignment is a judgment by the site author, not a standard classification. Rules:</p>
+  <ol class="notes">{RULES.map((r) => <li>{r}</li>)}</ol>
+  <Table head={['Industry', 'Includes']} rows={Object.entries(DEFS).map(([k, v]) => [{ t: k, href: `/industries/${k.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}/` }, v])} />
+  <p class="small muted">The shares describe these {n0(summary.named_claimants)} organizations only. They are not a breakdown of all notices, because the many small claimants are not classified.</p>
+
+  <h2 id="validation">Validation</h2>
+  <Table head={['Check', 'Result']} rows={[
+    ['Monthly notice counts vs GitHub\u2019s official CSV (' + validation.first + ' to ' + validation.last + ')', `${validation.exact} of ${validation.months} months identical; the largest difference in any month is ${validation.maxdiff}; total ratio ${(validation.ratio * 100).toFixed(2)}%`],
+    ['Counter notices, retractions and reversals, from 2021-01', `${validation.mine_other_kinds} here vs ${validation.csv_other_kinds} in the CSV`],
+    ['Repositories, yearly totals 2022\u20132025', Object.entries(validation.repo_year_error_pct).map(([y, v]) => `${y}: ${v > 0 ? '+' : ''}${v}%`).join(', ') + ' vs the CSV'],
+    ['Claimant name, hand check of 50 sampled notices', '80% agreement'],
+    ['Repository count, hand check of 30 sampled notices', '97% agreement'],
+  ]} />
+  <p class="small muted">The official CSV is GitHub's <a href={SITE.transparencyRepo}>Transparency Data</a>, published under CC BY 4.0 (<a href="/about/">attribution</a>); it ends in {validation.last}. The CSV counts notices GitHub processed, and the comparison uses the date GitHub published them, so small differences are expected. Hand checks were done once on random samples and are shown as found.</p>
+
+  <h2 id="limits">Known limits</h2>
+  <ul class="notes">
+    <li>Names come from file names. A file named after a claimant's brand or product is counted under that name even where a company-level name would be used elsewhere.</li>
+    <li>The same organization can appear under several names that the script did not merge. Counts for those names are understated for the organization.</li>
+    <li>The dates are publication dates. GitHub publishes notices as they are received, but the day of publication can differ from the day of sending.</li>
+    <li>Notices can be corrected, withdrawn or reversed after publication. Retractions and reversals are counted separately and are not subtracted from notice counts.</li>
+    <li>A very large notice is one notice. It is not weighted differently in the notice counts.</li>
+    <li>Industry shares cover the named top 100 only.</li>
+    <li>Only the facts below are used from each file: its name, date, the repository counts, and a link to it. Notice texts, the repository or user names inside them and contact details are not stored or shown.</li>
+  </ul>
+
+  <h2 id="meaning">What a published notice means</h2>
+  <p>GitHub's own description of the repository:</p>
+  <blockquote class="callout">"It only means that we received the notice on the indicated date. It does <i>not</i> mean that the content was unlawful or wrong. It does <i>not</i> mean that the user identified in the notice has done anything wrong. We don't make or imply any judgment about the merit of the claims they make." <span class="small muted">— <a href={SITE.dmcaRepo + '#what-does-it-mean-if-theres-a-notice-posted-here'}>github/dmca README</a></span></blockquote>
+
+  <h2 id="rerun">Reproducing the numbers</h2>
+  <p>The scripts that produce every figure on this site, and the aggregated data they write, are in the project repository{SITE.repoIsPlaceholder ? <span class="ph"> (repository URL not set yet)</span> : <> (<a href={SITE.repoUrl}>{SITE.repoUrl.replace('https://', '')}</a>)</>}. They read a clone of github/dmca and write only counts, dates and file paths.</p>
+</Base>

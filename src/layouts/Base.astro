@@ -1,0 +1,62 @@
+---
+import '../styles/global.css';
+import fontUrl from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import { SITE } from '../config.mjs';
+import { summary } from '../lib/data.mjs';
+import { dateLong } from '../lib/fmt.mjs';
+import blogPosts from '../lib/blog.mjs';
+
+const { title, description, path = Astro.url.pathname, noindex = false, ogTitle } = Astro.props;
+const full = title === SITE.name ? `${SITE.name} – ${SITE.tagline}` : `${title} – ${SITE.name}`;
+const canonical = new URL(path, SITE.siteUrl).href;
+const og = new URL('/og.png', SITE.siteUrl).href;
+const nav = [['/', 'Overview'], ['/claimants/', 'Claimants'], ['/timeline/', 'Timeline'], ['/industries/', 'Industries'], ['/method/', 'Method'], ['/about/', 'About']];
+if (blogPosts.length) nav.splice(5, 0, ['/blog/', 'Blog']);
+const cur = (h) => (h === '/' ? path === '/' : path.startsWith(h));
+const gc = SITE.goatcounterCode;
+---
+<!doctype html>
+<html lang="en" data-site={SITE.name} data-url={SITE.siteUrl}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{full}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  {noindex && <meta name="robots" content="noindex" />}
+  <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={SITE.name} />
+  <meta property="og:title" content={ogTitle || full} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={og} />
+  <meta property="og:image:width" content="1600" />
+  <meta property="og:image:height" content="900" />
+  <meta property="og:image:alt" content={`${SITE.name}: ${SITE.tagline}`} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={ogTitle || full} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={og} />
+  {gc && <script is:inline data-goatcounter={`https://${gc}.goatcounter.com/count`} async src="https://gc.zgo.at/count.js"></script>}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="topline"><div class="wrap">Data through {dateLong(summary.last)} · Built {dateLong(SITE.buildDate)} · Independent; not affiliated with GitHub</div></div>
+  <header class="site">
+    <nav class="wrap nav" aria-label="Main">
+      <a class="brand" href="/">{SITE.name}</a>
+      {nav.map(([h, l]) => <a href={h} aria-current={cur(h) ? 'page' : undefined}>{l}</a>)}
+    </nav>
+  </header>
+  <main id="main"><div class="wrap"><slot /></div></main>
+  <footer class="site">
+    <div class="wrap">
+      <p>An independent index of takedown notices that GitHub publishes in <a href={SITE.dmcaRepo}>github/dmca</a>. Not affiliated with GitHub.</p>
+      <p>Counts come from file names and metadata of the published notices. Notice texts are not reproduced here. Having a notice published does not mean its claim was valid or invalid.</p>
+      <p><a href="/method/">Method</a> · <a href="/about/">Sources and licenses</a> · <a href={SITE.issuesUrl}>Report a correction</a>{SITE.repoIsPlaceholder && <span class="ph" title="Placeholder: set repoUrl in src/config.mjs"> (repository URL not set yet)</span>}</p>
+    </div>
+  </footer>
+</body>
+</html>

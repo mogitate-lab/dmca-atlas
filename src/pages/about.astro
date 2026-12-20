@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config.mjs';
+import { summary } from '../lib/data.mjs';
+const gc = SITE.goatcounterCode;
+---
+<Base title="Sources, licenses and corrections" description="Data sources and attribution, licenses, relationship to GitHub, how to request a correction, and what the site measures.">
+  <h1>Sources, licenses and corrections</h1>
+
+  <h2 id="independent">Relationship to GitHub</h2>
+  <p>{SITE.name} is an index of the takedown notices that GitHub publishes in its public <a href={SITE.dmcaRepo}>github/dmca</a> repository. <b>Not affiliated with, endorsed by, or sponsored by GitHub.</b> GitHub is a trademark of GitHub, Inc.; the name is used here only to describe where the data comes from. Claimant names are shown as they appear in the published notices, to identify who sent them.</p>
+
+  <h2 id="sources">Data sources</h2>
+  <ol class="notes">
+    <li><b>github/dmca</b> — <a href={SITE.dmcaRepo}>{SITE.dmcaRepo.replace('https://', '')}</a>. The repository states no license. Only facts are taken from it: file names, dates, repository counts and links to the original files. Notice texts are not reproduced, and no contact details or user and repository names from the notices are used. Read at commit <code>{summary.data_commit}</code>, {summary.data_commit_date}.</li>
+    <li><b>GitHub Transparency Data</b> (official monthly counts, used to check the counts on the <a href="/method/#validation">Method</a> page). Attribution as the license requires:
+      <blockquote class="callout">GitHub, Inc., GitHub Transparency Data, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, <a href={SITE.transparencyRepo}>{SITE.transparencyRepo}</a></blockquote>
+      Read at commit <code>{summary.transparency_commit}</code>, {summary.transparency_commit_date}. Changes: the figures are compared with counts computed from github/dmca and summarized as agreement statistics; the official values are not republished as a data set. No endorsement by the licensor is implied.</li>
+  </ol>
+
+  <h2 id="software">Software</h2>
+  <ul class="notes">
+    <li><a href="https://astro.build">Astro</a> (MIT) builds the site; <a href="https://observablehq.com/plot/">Observable Plot</a> (ISC) draws the charts when the site is built; jsdom (MIT) is used during the build only.</li>
+    <li>Typeface: <a href="https://rsms.me/inter/">Inter</a>, © The Inter Project Authors, SIL Open Font License 1.1, served from this site through Fontsource.</li>
+  </ul>
+
+  <h2 id="corrections">Corrections</h2>
+  <p>To report a wrong name, count, merge, industry or parent-company link, or to ask for a change to how an organization is shown, <a href={SITE.issuesUrl}>open an issue on GitHub</a>{SITE.repoIsPlaceholder && <span class="ph"> (placeholder URL: <code>{SITE.issuesUrl}</code>; the real repository is not set yet)</span>}. Issues are public, so do not post private information in them. Please include the page address and what should change.</p>
+
+  <h2 id="analytics">Measurement</h2>
+  {gc ? (
+    <p>This site uses <a href="https://www.goatcounter.com">GoatCounter</a>, a privacy-friendly counter that sets no cookies and does not identify individual visitors. It records the page visited, the referring site, and coarse browser and screen-size information. It also records anonymous event names: a claimant search was used, a filter was used, a chart image was saved, a data table was opened, "View on GitHub" was clicked. Search words and other text you type are not sent.</p>
+  ) : (
+    <p>This build of the site has no analytics script and sets no cookies.</p>
+  )}
+
+  <h2 id="contact">What this site does not do</h2>
+  <p>It does not publish notice texts, contact details, or the names of the people or repositories that notices are about. It does not judge whether any notice was justified.</p>
+</Base>

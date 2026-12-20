@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import Chart from '../../components/Chart.astro';
+import Events from '../../components/Events.astro';
+import Table from '../../components/Table.astro';
+import * as C from '../../lib/charts.mjs';
+import { yearly, monthly, claimants, groups, summary, Y1, lastShort } from '../../lib/data.mjs';
+import { n0, pct, mon } from '../../lib/fmt.mjs';
+
+export function getStaticPaths() { return yearly.map((y) => ({ params: { year: String(y.year) }, props: { y } })); }
+const { y } = Astro.props;
+const lastYM = summary.last.slice(0, 7);
+const data = [];
+for (let m = 1; m <= 12; m++) { const ym = `${y.year}-${String(m).padStart(2, '0')}`; if (ym > lastYM) continue; data.push({ label: mon(m), value: monthly[ym] ? monthly[ym][0] : 0, partial: ym === lastYM, repos: monthly[ym] ? monthly[ym][1] : null }); }
+const view = {
+  key: 'm', label: 'Notices',
+  charts: C.columns(data, { alt: `Column chart of notices per month in ${y.year}. Data table below.` }),
+  after: y.year === Y1 ? `${Y1} is a partial year (files through ${lastShort}).` : null,
+  table: { head: ['Month', 'Notices', 'Repositories (2022 on)'], rows: data.map((d) => [d.label, n0(d.value), d.repos == null ? { t: '—', cls: 'ref' } : { t: n0(d.repos), cls: 'ref' }]) },
+};
+const named = claimants.map((c) => ({ c, n: c.years[String(y.year)] || 0 })).filter((x) => x.n > 0).sort((a, b) => b.n - a.n || a.c.name.localeCompare(b.c.name));
+const namedTotal = named.reduce((a, x) => a + x.n, 0);
+const g = (k) => groups[k].years[String(y.year)] || 0;
+const prev = y.year > 2011 ? y.year - 1 : null, next = y.year < Y1 ? y.year + 1 : null;
+const ytitle = y.year === Y1 ? `${Y1} (through ${lastShort})` : String(y.year);
+---
+<Base title={`Notices in ${y.year}`} description={`${n0(y.notice)} takedown notices published in github/dmca in ${y.year}, by month and claimant.`}>
+  <p class="crumbs"><a href="/timeline/">Timeline</a> / {y.year}</p>
+  <h1>Notices in {ytitle}</h1>
+  <ul class="stats">
+    <li class="stat"><b>{n0(y.notice)}</b><span>notices</span></li>
+    <li class="stat"><b>{n0(y.counter + y.retraction + y.reversal)}</b><span>counter notices ({n0(y.counter)}), retractions ({n0(y.retraction)}), reversals ({n0(y.reversal)})</span></li>
+    <li class="stat"><b>{n0(namedTotal)}</b><span>from named claimants ({pct(namedTotal, y.notice)})</span></li>
+    <li class="stat"><b class="ref">{y.repos == null ? '—' : n0(y.repos)}</b><span>{y.repos == null ? 'repositories not shown before 2022' : 'repositories (reference)'}</span></li>
+  </ul>
+  <Chart id={`notices-${y.year}`} title={`Notices per month, ${ytitle}`} views={[view]} headingLevel={2} />
+
+  <h2>Named claimants in {y.year}</h2>
+  <p class="small muted">Top 100 claimants only. The table lists the {Math.min(named.length, 25)} with the most notices that year.</p>
+  <Table head={['#', 'Claimant', 'Industry', 'Notices']} numeric={[0, 3]} rows={named.slice(0, 25).map((x, i) => [i + 1, { t: x.c.name, href: `/claimants/${x.c.id}/` }, x.c.industry, n0(x.n)])} />
+  <p class="small">Other lines for {y.year}: Individuals and unidentified products, {n0(g('individuals'))}; all other claimants, {n0(g('other'))}; not attributable, {n0(g('unattributed'))}.</p>
+  <Events year={y.year} />
+  <p>{prev && <a href={`/timeline/${prev}/`}>← {prev}</a>}{prev && next && ' · '}{next && <a href={`/timeline/${next}/`}>{next} →</a>}</p>
+</Base>

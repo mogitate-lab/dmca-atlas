@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import Chart from '../../components/Chart.astro';
+import Table from '../../components/Table.astro';
+import * as C from '../../lib/charts.mjs';
+import { industries, byId, summary, YEARS, Y1, lastShort } from '../../lib/data.mjs';
+import { n0, pct } from '../../lib/fmt.mjs';
+import { DEFS } from '../../lib/industry-defs.mjs';
+
+export function getStaticPaths() { return industries.map((d) => ({ params: { slug: d.slug }, props: { d } })); }
+const { d } = Astro.props;
+const ys = Object.keys(d.years).map(Number);
+const y0 = Math.min(...ys), y1 = Math.max(...ys);
+const data = [];
+for (let y = y0; y <= y1; y++) data.push({ label: String(y), value: d.years[y] || 0, partial: y === Y1 });
+const view = { key: 'y', label: 'Notices', charts: C.columns(data, { alt: `Column chart of notices per year for ${d.name}. Data table below.` }), after: y1 === Y1 ? `${Y1} is a partial year (files through ${lastShort}).` : null, table: { head: ['Year', 'Notices'], rows: data.map((x) => [x.label, n0(x.value)]) } };
+const orgs = d.orgs.map((i) => byId[i]);
+---
+<Base title={d.name} description={`${d.name}: ${orgs.length} claimants, ${n0(d.n)} notices in github/dmca (top 100 claimants only).`}>
+  <p class="crumbs"><a href="/industries/">Industries</a> / {d.name}</p>
+  <h1>{d.name}</h1>
+  <p class="lede">{orgs.length} of the top 100 claimants, {n0(d.n)} notices ({pct(d.n, summary.named_notices)} of the {n0(summary.named_notices)} notices from the top 100). Other claimants are not classified.</p>
+  <p>{DEFS[d.name]} <a href="/method/#industries">How industries are assigned</a>.</p>
+  <Chart id={`industry-${d.slug}`} title={`${d.name}: notices per year, top 100 claimants only`} views={[view]} headingLevel={2} />
+  <h2>Claimants in this industry</h2>
+  <Table head={['Claimant', 'Notices', 'First – last notice', 'Repositories (2022 on)']} numeric={[1, 3]}
+    rows={orgs.map((c) => [{ t: c.name, href: `/claimants/${c.id}/` }, n0(c.n), `${c.first.slice(0, 4)} – ${c.last.slice(0, 4)}`, { t: n0(c.repos22), cls: 'ref' }])} />
+</Base>

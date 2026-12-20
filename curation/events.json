@@ -1,0 +1,5 @@
+{
+  "threshold": 5000,
+  "allowed_names": { "n8n": "n8n", "anthropic": "Anthropic" },
+  "windows": [ { "key": "taketwo", "name": "Take-Two Interactive", "from": "2026-11-18" } ]
+}

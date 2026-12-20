@@ -1,0 +1,7 @@
+---
+const { head, rows, numeric = [] } = Astro.props;
+---
+<div class="tablewrap"><table>
+  <thead><tr>{head.map((h, i) => <th scope="col" class={numeric.includes(i) ? 'num' : ''}>{h}</th>)}</tr></thead>
+  <tbody>{rows.map((r) => <tr>{r.map((c, i) => { const o = c !== null && typeof c === 'object' ? c : { t: c }; return <td class={(numeric.includes(i) ? 'num ' : '') + (o.cls || '')}>{o.href ? <a href={o.href}>{o.t}</a> : o.t}</td>; })}</tr>)}</tbody>
+</table></div>

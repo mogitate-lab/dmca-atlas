@@ -1,0 +1,67 @@
+---
+import Base from '../../layouts/Base.astro';
+import { claimants, groups, industries, summary, YEARS, Y0, Y1 } from '../../lib/data.mjs';
+import { n0, pct, mon } from '../../lib/fmt.mjs';
+
+const ym = (iso) => `${mon(+iso.slice(5, 7))} ${iso.slice(0, 4)}`;
+const sumYears = (o, from, to) => Object.entries(o).reduce((a, [y, v]) => a + (+y >= from && +y <= to ? v : 0), 0);
+const fixed = [
+  { id: 'individuals', label: groups.individuals.name, g: groups.individuals, note: 'Combined line; individual and product names are not listed.' },
+  { id: 'other', label: groups.other.name, g: groups.other, note: `${n0(groups.other.names)} names, not listed.` },
+  { id: 'unattributed', label: 'Not attributable', g: groups.unattributed, note: 'Generic file names (for example source-code); no claimant could be read.' },
+];
+---
+<Base title="Claimants" description={`The ${claimants.length} claimants with the most DMCA notices in github/dmca, 2011–2026, with search, industry and period filters.`}>
+  <h1>Claimants</h1>
+  <p class="lede">The {claimants.length} organizations with the most notices in <a href="https://github.com/github/dmca">github/dmca</a>, {Y0}–{Y1}. Each is confirmed as an organization by hand; spelling variants in GitHub's file names are merged. Counts are notices, not repositories.</p>
+
+  <form class="controls" id="filters" role="search" aria-label="Filter claimants">
+    <label>Search by name<input type="search" id="q" placeholder="e.g. JetBrains" autocomplete="off" /></label>
+    <label>Industry<select id="ind"><option value="">All industries</option>{industries.map((d) => <option value={d.name}>{d.name}</option>)}</select></label>
+    <label>From year<select id="from">{YEARS.map((y) => <option value={y}>{y}</option>)}</select></label>
+    <label>To year<select id="to">{YEARS.slice().reverse().map((y) => <option value={y}>{y}</option>)}</select></label>
+    <button type="button" class="btn" id="reset">Reset</button>
+  </form>
+  <p class="small muted" id="status" aria-live="polite" role="status"></p>
+
+  <div class="tablewrap">
+  <table id="ctable" data-y1={Y1}>
+    <thead><tr>
+      <th scope="col" class="num">#</th>
+      <th scope="col"><button type="button" data-sort="name">Claimant</button></th>
+      <th scope="col" class="col-industry"><button type="button" data-sort="ind">Industry</button></th>
+      <th scope="col" class="num" aria-sort="descending"><button type="button" data-sort="n">Notices</button></th>
+      <th scope="col" class="col-span"><button type="button" data-sort="first">First – last notice</button></th>
+      <th scope="col" class="num ref"><button type="button" data-sort="repos">Repositories<br /><span class="small" style="font-weight:400">2022 on, reference</span></button></th>
+    </tr></thead>
+    <tbody id="rows">
+      {claimants.map((c, i) => (
+        <tr data-id={c.id} data-name={c.name.toLowerCase() + ' ' + c.aliases.join(' ')} data-ind={c.industry} data-y={JSON.stringify(c.years)} data-ry={JSON.stringify(c.ry)} data-first={c.first} data-last={c.last}>
+          <td class="num rk">{i + 1}</td>
+          <td><a href={`/claimants/${c.id}/`}>{c.name}</a></td>
+          <td class="col-industry">{c.industry}</td>
+          <td class="num cn">{n0(c.n)}</td>
+          <td class="col-span">{ym(c.first)} – {ym(c.last)}</td>
+          <td class="num ref cr">{Object.keys(c.years).some((y) => +y >= 2022) ? n0(c.repos22) : '—'}</td>
+        </tr>
+      ))}
+    </tbody>
+    <tbody id="fixed">
+      {fixed.map((f) => (
+        <tr class="fixed" data-fixed={f.id} data-y={JSON.stringify(f.g.years)}>
+          <td class="num">—</td>
+          <td>{f.label}<br /><span class="small muted">{f.note}</span></td>
+          <td class="col-industry muted">Not classified</td>
+          <td class="num cn">{n0(f.g.n)}</td>
+          <td class="col-span muted">—</td>
+          <td class="num ref">—</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  </div>
+  <p class="small muted">Named organizations cover {n0(summary.named_notices)} of {n0(summary.notices)} notices ({pct(summary.named_notices, summary.notices)}). The three lines at the bottom make up the rest and are hidden while a name search or industry filter is active. The repository column adds up repositories only for the years from 2022 on within the selected period, because earlier counts are incomplete (<a href="/method/#repositories">method</a>). Changing the period recomputes notice counts from per-year counts in this page; nothing is sent to a server.</p>
+</Base>
+<script>
+  import '../../scripts/claimants-table.js';
+</script>

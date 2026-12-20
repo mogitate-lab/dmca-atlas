@@ -1,0 +1,55 @@
+---
+// Pre-rendered chart(s) with a data-table fallback, optional view toggle and Save image buttons.
+const { id, title, sub, views, save = true, headingLevel = 3 } = Astro.props;
+const H = `h${headingLevel}`;
+const multi = views.length > 1;
+const cell = (c) => (c !== null && typeof c === 'object' ? c : { t: c });
+---
+<figure class="chart" data-chart={id} data-title={title} data-sub={sub || ''}>
+  <figcaption>
+    <p class="chart-title">{title}</p>
+    {sub && <p class="chart-sub">{sub}</p>}
+  </figcaption>
+  {multi && (
+    <div class="views-toggle" role="group" aria-label="Chart metric">
+      {views.map((v, i) => <button type="button" data-view-btn={v.key} aria-pressed={i === 0 ? 'true' : 'false'}>{v.label}</button>)}
+    </div>
+  )}
+  {views.map((v, i) => (
+    <div class="view" data-view={v.key} hidden={i !== 0} data-legend={v.legend ? JSON.stringify(v.legend) : null} data-sub={v.sub || null}>
+      {v.sub && <p class="chart-sub">{v.sub}</p>}
+      {v.legend && (
+        <ul class="legend" aria-label="Legend">
+          {v.legend.map((l) => <li><i style={`background:${l.color}`}></i>{l.label}</li>)}
+        </ul>
+      )}
+      {v.ramp && <div class="ramp"><span>0</span><i></i><span>{v.ramp}</span></div>}
+      <div class="plot plot-wide" set:html={v.charts.wide}></div>
+      <div class="plot plot-narrow" set:html={v.charts.narrow}></div>
+      {v.after && <p class="chart-sub" set:html={v.after}></p>}
+      <details class="dt" data-goatcounter-click-skip>
+        <summary>Data table</summary>
+        <div class="tablewrap">
+          <table>
+            <caption class="sr" style="position:absolute;left:-9999px">{title}{multi ? ` – ${v.label}` : ''}</caption>
+            <thead><tr>{v.table.head.map((h, j) => <th scope="col" class={j > 0 && v.table.numeric !== false ? 'num' : ''}>{h}</th>)}</tr></thead>
+            <tbody>
+              {v.table.rows.map((r) => (
+                <tr>{r.map((c, j) => { const o = cell(c); return j === 0 ? <th scope="row" style="position:static">{o.href ? <a href={o.href}>{o.t}</a> : o.t}</th> : <td class={(v.table.numeric !== false ? 'num ' : '') + (o.cls || '')}>{o.href ? <a href={o.href}>{o.t}</a> : o.t}</td>; })}</tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+  ))}
+  {save && (
+    <div class="chart-actions">
+      <button type="button" class="btn" data-save="1600x900" data-goatcounter-click="save-image" data-goatcounter-title="Save image 1600x900">Save image (1600×900)</button>
+      <button type="button" class="btn" data-save="1080x1080" data-goatcounter-click="save-image" data-goatcounter-title="Save image 1080x1080">Save image (1080×1080)</button>
+    </div>
+  )}
+</figure>
+<script>
+  import '../scripts/charts.js';
+</script>

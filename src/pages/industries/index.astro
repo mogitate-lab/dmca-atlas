@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import Chart from '../../components/Chart.astro';
+import Table from '../../components/Table.astro';
+import { industries, summary } from '../../lib/data.mjs';
+import { industryStack } from '../../lib/views.mjs';
+import { n0, pct } from '../../lib/fmt.mjs';
+---
+<Base title="Industries" description={`Notices by industry for the top 100 claimants in github/dmca (${n0(summary.named_notices)} of ${n0(summary.notices)} notices).`}>
+  <h1>Industries</h1>
+  <p class="lede">Covers the top 100 claimants ({n0(summary.named_notices)} of {n0(summary.notices)} notices, {pct(summary.named_notices, summary.notices)}). Other claimants are not classified.</p>
+  <p>Each organization is placed in one of 16 industries by its main business, as judged from its public website. The result describes these 100 organizations only; it is not a breakdown of all notices. <a href="/method/#industries">How industries are assigned</a>.</p>
+  <Chart id="notices-by-industry-year" title="Notices per year by industry, top 100 claimants only" views={[industryStack()]} headingLevel={2} />
+  <h2>All industries</h2>
+  <Table head={['Industry', 'Claimants', 'Notices', 'Share of the 100 claimants’ notices', 'Repositories (2022 on)']} numeric={[1, 2, 3, 4]}
+    rows={industries.map((d) => [{ t: d.name, href: `/industries/${d.slug}/` }, String(d.orgs.length), n0(d.n), pct(d.n, summary.named_notices), { t: n0(d.repos22), cls: 'ref' }])} />
+</Base>

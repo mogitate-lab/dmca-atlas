@@ -1,0 +1,74 @@
+---
+import Base from '../../layouts/Base.astro';
+import Chart from '../../components/Chart.astro';
+import * as C from '../../lib/charts.mjs';
+import { claimants, notices, byId, summary, Y1, lastShort, noticeUrl } from '../../lib/data.mjs';
+import { n0, dateLong, mon } from '../../lib/fmt.mjs';
+
+export function getStaticPaths() { return claimants.map((c) => ({ params: { id: c.id }, props: { c } })); }
+const { c } = Astro.props;
+const rows = notices[c.id];
+const y0 = +c.first.slice(0, 4), y1 = +c.last.slice(0, 4);
+const data = [];
+for (let y = y0; y <= y1; y++) data.push({ label: String(y), value: c.years[y] || 0, partial: y === Y1 });
+const chart = {
+  key: 'years', label: 'Notices',
+  charts: C.columns(data, { alt: `Column chart of ${c.name} notices per year, ${y0} to ${y1}. Data table below.`, labels: data.length <= 14 }),
+  after: y1 === Y1 ? `${Y1} is a partial year (files through ${lastShort}).` : null,
+  table: { head: ['Year', 'Notices'], rows: data.map((d) => [d.label, n0(d.value)]) },
+};
+const kind = { N: 'Notice', C: 'Counter notice', R: 'Retraction', V: 'Reversal' };
+const parent = c.parent_id ? byId[c.parent_id] : null;
+const children = (c.children || []).map((i) => byId[i]);
+const related = c.related_id ? byId[c.related_id] : null;
+const anyNet = rows.some((r) => r[3] != null && r[3] >= r[2]);
+const has22 = Object.keys(c.years).some((y) => +y >= 2022);
+const range = y0 === y1 ? String(y0) : `${y0}\u2013${y1}`;
+---
+<Base title={c.name} description={`${c.name}: ${n0(c.n)} DMCA takedown notices published in github/dmca, ${range}. Dates, counts and links to the original files only.`}>
+  <p class="crumbs"><a href="/claimants/">Claimants</a> / {c.name}</p>
+  <h1>{c.name}</h1>
+  <p class="muted">{c.industry} · {c.type} · rank {c.rank} of {claimants.length} by number of notices</p>
+
+  <ul class="stats" aria-label="Figures">
+    <li class="stat"><b>{n0(c.n)}</b><span>notices</span></li>
+    <li class="stat"><b style="font-size:19px;line-height:1.5">{dateLong(c.first)} –<br />{dateLong(c.last)}</b><span>first and last notice</span></li>
+    <li class="stat"><b>{n0(c.counter + c.retraction + c.reversal)}</b><span>counter notices ({n0(c.counter)}), retractions ({n0(c.retraction)}), reversals ({n0(c.reversal)}) filed under this name</span></li>
+    <li class="stat"><b class="ref">{has22 ? n0(c.repos22) : '—'}</b><span>repositories, 2022 on {has22 ? '(reference)' : ': no notices from 2022 on'}{c.maxrepos22 >= 1000 ? `; largest single notice ${n0(c.maxrepos22)}` : ''}</span></li>
+  </ul>
+
+  <h2>Notices per year</h2>
+  <Chart id={`${c.id}-per-year`} title={`${c.name}: notices per year, ${range}`} views={[chart]} />
+
+  <h2>Notes</h2>
+  <ul class="notes">
+    {parent && <li>Parent organization listed separately: <a href={`/claimants/${parent.id}/`}>{parent.name}</a>.</li>}
+    {c.parent && !parent && <li>Parent organization: {c.parent}{c.parent_url && <> (<a href={c.parent_url} rel="noopener">source</a>)</>}. The parent is not among the named claimants.</li>}
+    {c.parent && parent && c.parent_url && <li>Source for the parent relationship: <a href={c.parent_url} rel="noopener">{new URL(c.parent_url).hostname}</a>.</li>}
+    {children.length > 0 && <li>Subsidiaries listed separately: {children.map((d, i) => <><a href={`/claimants/${d.id}/`}>{d.name}</a>{i < children.length - 1 ? ', ' : ''}</>)}.</li>}
+    {related && <li>Related claimant listed separately: <a href={`/claimants/${related.id}/`}>{related.name}</a>.</li>}
+    <li>In GitHub's file names this claimant appears as: {c.aliases.map((a, i) => <><code>{a}</code>{i < c.aliases.length - 1 ? ', ' : ''}</>)}. Variants are merged into one row.</li>
+    {c.agent && <li>Some notices were filed by agents on the rights holder's behalf.</li>}
+    {c.note && <li>{c.note}</li>}
+    <li>Month and day are the date in the file name, which is the day GitHub published the notice, not necessarily the day it was sent.</li>
+  </ul>
+
+  <h2>Notices</h2>
+  <p class="small muted">Each row links to the original file in github/dmca. The texts are not reproduced here.</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th scope="col">Date</th><th scope="col">Type</th><th scope="col" class="num ref">Repositories<br /><span class="small" style="font-weight:400">2022 on, reference</span></th><th scope="col">Source</th></tr></thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr>
+            <td class="nw">{r[0]}</td>
+            <td>{kind[r[1]]}</td>
+            <td class="num ref">{r[2] == null ? '—' : r[2] === 0 ? 'n/a' : n0(r[2])}{r[3] != null && r[3] >= r[2] ? ' †' : ''}</td>
+            <td><a href={noticeUrl(r[4])} rel="noopener" data-goatcounter-click="view-on-github" data-goatcounter-title="View on GitHub">View on GitHub</a></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted">—: not shown (before 2022, or a counter notice, retraction or reversal). n/a: the notice has no countable repository URL. {anyNet && '† The count comes from GitHub’s own note in the file, "processed against a network of N repositories".'} Repository counts are the numbers written in the notices, not necessarily the number GitHub disabled. <a href="/method/#repositories">Method</a></p>
+</Base>

@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import posts from '../../lib/blog.mjs';
+import { dateLong } from '../../lib/fmt.mjs';
+export function getStaticPaths() {
+  if (!posts.length) return [];
+  return [{ params: { slug: undefined }, props: { post: null } }, ...posts.map((p) => ({ params: { slug: p.slug }, props: { post: p } }))];
+}
+const { post } = Astro.props;
+---
+{post ? (
+  <Base title={post.title} description={post.description}>
+    <p class="crumbs"><a href="/blog/">Blog</a></p>
+    <h1>{post.title}</h1>
+    <p class="muted small">{dateLong(String(post.date).slice(0, 10))}</p>
+    <post.Content />
+  </Base>
+) : (
+  <Base title="Blog" description="Posts about the data in github/dmca.">
+    <h1>Blog</h1>
+    <ul class="cards">{posts.map((p) => <li><a href={`/blog/${p.slug}/`}>{p.title}</a><br /><span class="small muted">{dateLong(String(p.date).slice(0, 10))}</span></li>)}</ul>
+  </Base>
+)}

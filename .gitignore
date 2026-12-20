@@ -1,0 +1,17 @@
+# dependencies and build output
+node_modules/
+dist/
+.astro/
+*.log
+
+# NEVER publish: clones of the source repositories and every intermediate that contains notice-derived text
+pipeline/work/
+curation/private/
+*.tmp
+recs*.json
+N_*.json
+repo/
+transparency/
+.env
+.env.*
+__pycache__/

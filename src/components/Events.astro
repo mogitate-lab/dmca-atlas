@@ -1,0 +1,29 @@
+---
+import { events, summary } from '../lib/data.mjs';
+import { n0, dateLong } from '../lib/fmt.mjs';
+const { year = null } = Astro.props;
+const list = events.events.filter((e) => !year || e.date.startsWith(String(year)));
+const wins = events.windows.filter((w) => !year || w.first.startsWith(String(year)) || w.last.startsWith(String(year)));
+---
+{(list.length > 0 || wins.length > 0) && (
+  <>
+    <h2>Large single notices</h2>
+    <p class="small muted">Notices whose own text says they were processed against {n0(events.threshold)} or more repositories. The number is GitHub's note in the file, not an independent count.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th scope="col">Date</th><th scope="col">Claimant</th><th scope="col" class="num">Repositories in GitHub's note</th><th scope="col">Source</th></tr></thead>
+      <tbody>
+        {list.map((e) => (
+          <tr>
+            <td class="nw">{e.date}</td>
+            <td>{e.id ? <a href={`/claimants/${e.id}/`}>{e.name}</a> : e.name ? e.name : <span class="muted">Not listed by name (not among the confirmed organizations)</span>}</td>
+            <td class="num">{n0(e.repos)}</td>
+            <td>{e.url ? <a href={e.url} rel="noopener" data-goatcounter-click="view-on-github" data-goatcounter-title="View on GitHub">View on GitHub</a> : <span class="muted">—</span>}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table></div>
+    {wins.map((w) => (
+      <p class="small">{w.name}: {n0(w.n)} notices, {w.first} to {w.last}, {n0(w.repos)} repositories in total. No single notice reached {n0(events.threshold)}; <a href={`/claimants/${w.id}/`}>see the notices</a>.</p>
+    ))}
+  </>
+)}

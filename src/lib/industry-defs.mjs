@@ -1,0 +1,27 @@
+export const DEFS = {
+  'Software & apps': 'Business and consumer software, apps, plug-ins and themes (including ERP, e-commerce extensions and AI).',
+  'Publishing & education': 'Book and course-material publishers and education businesses.',
+  'Developer tools & libraries': 'Products developers build with: IDEs, UI, chart and report components, frameworks, game engines.',
+  'Games & game assets': 'Game development and publishing; game assets and modifications.',
+  'Security tools & training': 'Security products, attack and defense training, reverse-engineering tools.',
+  'Hiring & skills assessment': 'Hiring and skills tests, coding assessments.',
+  'Hardware & semiconductors': 'Manufacturers of devices, semiconductors and network equipment.',
+  'Media, sports & broadcasting': 'Rights holders in film, broadcast and sport; anime streaming; their trade associations.',
+  'E-commerce & retail': 'Retail, online sales and marketplaces.',
+  'Fonts & design': 'Typefaces, icons and design assets.',
+  'Academia & research': 'Universities, research institutions and research-data providers.',
+  'Finance & fintech': 'Banks, payments and trading software.',
+  'Automotive & healthcare': 'Automotive parts and in-vehicle software; health and insurance services.',
+  'Internet platforms': 'Large consumer platforms for search, social networking and messaging.',
+  'IT & business services': 'IT outsourcing, payroll and HR services.',
+  'Telecom': 'Telecommunications and cable operators.',
+};
+export const RULES = [
+  'Each named organization gets exactly one industry. Individuals and unidentified products are not classified.',
+  'The industry is set by the organization\u2019s main business, not by the product named in the notice (for example, Amazon is E-commerce & retail even for notices about Amazon Web Services).',
+  'A subsidiary is classified by its own business and listed separately from its parent (for example, Mojang Studios is Games & game assets, Microsoft is Software & apps).',
+  'A notice filed by an agent is classified by the rights holder\u2019s industry.',
+  'A trade association is classified by its members\u2019 industry.',
+  'Universities, research institutions and research-data providers are Academia & research.',
+  'When in doubt, the industry is what a visitor to the organization\u2019s website would take the business to be.',
+];

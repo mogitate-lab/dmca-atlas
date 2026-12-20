@@ -1,0 +1,2012 @@
+[
+ {
+  "rank": 1,
+  "id": "webkul",
+  "key": "webkul",
+  "name": "Webkul Software",
+  "type": "company",
+  "industry": "Software & apps",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://webkul.com",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "webkul",
+   "magento",
+   "webkul-software",
+   "webkul2",
+   "webkul3"
+  ],
+  "note": "Notices filed under magento-* file names that name Webkul are combined here."
+ },
+ {
+  "rank": 2,
+  "id": "jetbrains",
+  "key": "jetbrains",
+  "name": "JetBrains",
+  "type": "company",
+  "industry": "Developer tools & libraries",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://www.jetbrains.com",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "jetbrains",
+   "jet-brains"
+  ],
+  "note": null
+ },
+ {
+  "rank": 3,
+  "id": "odoo",
+  "key": "odoo",
+  "name": "Odoo S.A.",
+  "type": "company",
+  "industry": "Software & apps",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://www.odoo.com",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "odoo",
+   "odoo-apps",
+   "odoo-enterprise",
+   "odoo-4",
+   "odoo13"
+  ],
+  "note": null
+ },
+ {
+  "rank": 4,
+  "id": "codility",
+  "key": "codility",
+  "name": "Codility",
+  "type": "company",
+  "industry": "Hiring & skills assessment",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://www.codility.com",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "codility"
+  ],
+  "note": null
+ },
+ {
+  "rank": 5,
+  "id": "lineto",
+  "key": "lineto",
+  "name": "Lineto (Lineto GmbH)",
+  "type": "company",
+  "industry": "Fonts & design",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://lineto.com",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "lineto"
+  ],
+  "note": "Most notices were filed in a single year (2020)."
+ },
+ {
+  "rank": 6,
+  "id": "wiley",
+  "key": "wiley",
+  "name": "John Wiley & Sons",
+  "type": "company",
+  "industry": "Publishing & education",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://www.wiley.com",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "wiley"
+  ],
+  "note": "Notices were filed by outside counsel and agents on Wiley's behalf."
+ },
+ {
+  "rank": 7,
+  "id": "pearson",
+  "key": "pearson",
+  "name": "Pearson Education",
+  "type": "company",
+  "industry": "Publishing & education",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://www.pearson.com",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "pearson",
+   "pearson-education",
+   "attributor"
+  ],
+  "note": "Includes notices filed through agents that name Pearson as the rights holder."
+ },
+ {
+  "rank": 8,
+  "id": "packt",
+  "key": "packt",
+  "name": "Packt Publishing",
+  "type": "company",
+  "industry": "Publishing & education",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://www.packtpub.com",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "packt",
+   "packtpublishing",
+   "packtpub",
+   "packt"
+  ],
+  "note": null
+ },
+ {
+  "rank": 9,
+  "id": "sensetime",
+  "key": "sensetime",
+  "name": "SenseTime",
+  "type": "company",
+  "industry": "Software & apps",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://www.sensetime.com",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "sensetime"
+  ],
+  "note": "Combines notices that name Beijing SenseTime Technology and Shenzhen SenseTime Technology."
+ },
+ {
+  "rank": 10,
+  "id": "mojang",
+  "key": "mojang",
+  "name": "Mojang Studios (Minecraft)",
+  "type": "company",
+  "industry": "Games & game assets",
+  "parent": "Microsoft",
+  "parent_url": "https://news.microsoft.com/source/2014/09/15/minecraft-to-join-microsoft/",
+  "parent_id": "microsoft",
+  "related_id": null,
+  "website": "https://www.minecraft.net",
+  "evidence_basis": "確認",
+  "confidence": "中",
+  "aliases": [
+   "minecraft",
+   "mojang"
+  ],
+  "note": "Combines notices filed under the file names 'minecraft' and 'mojang'. Microsoft is listed separately."
+ },
+ {
+  "rank": 11,
+  "id": "georgiatech",
+  "key": "georgiatech",
+  "name": "Georgia Institute of Technology",
+  "type": "university",
+  "industry": "Academia & research",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://www.gatech.edu",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "georgia-tech",
+   "gatech",
+   "georgiatech",
+   "geogia-tech",
+   "georgia-tech-university"
+  ],
+  "note": "Combines spelling variants of the university name."
+ },
+ {
+  "rank": 12,
+  "id": "nykaa",
+  "key": "nykaa",
+  "name": "Nykaa",
+  "type": "company",
+  "industry": "E-commerce & retail",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://www.nykaa.com",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "nykaa"
+  ],
+  "note": "Most notices were filed by a security firm on Nykaa's behalf."
+ },
+ {
+  "rank": 13,
+  "id": "ukbiobank",
+  "key": "ukbiobank",
+  "name": "UK Biobank",
+  "type": "nonprofit",
+  "industry": "Academia & research",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://www.ukbiobank.ac.uk",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "uk-biobank",
+   "ukbiobank"
+  ],
+  "note": null
+ },
+ {
+  "rank": 14,
+  "id": "softhealer",
+  "key": "softhealer",
+  "name": "Softhealer Technologies",
+  "type": "company",
+  "industry": "Software & apps",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://www.softhealer.com",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "softhealer",
+   "soft-healer"
+  ],
+  "note": null
+ },
+ {
+  "rank": 15,
+  "id": "apple",
+  "key": "apple",
+  "name": "Apple Inc.",
+  "type": "company",
+  "industry": "Hardware & semiconductors",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://www.apple.com",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "apple",
+   "apple-inc"
+  ],
+  "note": "Notices were filed by outside counsel on Apple's behalf."
+ },
+ {
+  "rank": 16,
+  "id": "randomhouse",
+  "key": "randomhouse",
+  "name": "Penguin Random House",
+  "type": "company",
+  "industry": "Publishing & education",
+  "parent": "Bertelsmann",
+  "parent_url": "https://www.bertelsmann.com/en/divisions/penguin-random-house/",
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://www.penguinrandomhouse.com",
+  "evidence_basis": "推論",
+  "confidence": "中",
+  "aliases": [
+   "penguin",
+   "randomhouse",
+   "random-house",
+   "randomhouseuk",
+   "penguinrandomhouse"
+  ],
+  "note": "Combines Penguin, Random House and country entities (for example UK and Australia). Most were filed by an agent that names the entity as rights holder."
+ },
+ {
+  "rank": 17,
+  "id": "nintendo",
+  "key": "nintendo",
+  "name": "Nintendo",
+  "type": "company",
+  "industry": "Games & game assets",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://www.nintendo.com",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "nintendo",
+   "nintendo-of-america"
+  ],
+  "note": null
+ },
+ {
+  "rank": 18,
+  "id": "qualcomm",
+  "key": "qualcomm",
+  "name": "Qualcomm",
+  "type": "company",
+  "industry": "Hardware & semiconductors",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://www.qualcomm.com",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "qualcomm"
+  ],
+  "note": null
+ },
+ {
+  "rank": 19,
+  "id": "cobaltstrike",
+  "key": "cobaltstrike",
+  "name": "Cobalt Strike",
+  "type": "company",
+  "industry": "Security tools & training",
+  "parent": "Fortra",
+  "parent_url": "https://www.fortra.com/product-lines/cobalt-strike",
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://www.cobaltstrike.com",
+  "evidence_basis": "確認",
+  "confidence": "中",
+  "aliases": [
+   "cobaltstrike",
+   "cobalt-strike",
+   "colbatstrike",
+   "colbaltstrike",
+   "colbat-strike"
+  ],
+  "note": "The display name is the product. The legal entity named in the notices is Strategic Cyber LLC."
+ },
+ {
+  "rank": 20,
+  "id": "droggol",
+  "key": "droggol",
+  "name": "Droggol",
+  "type": "company",
+  "industry": "Software & apps",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://www.droggol.com",
+  "evidence_basis": "確認",
+  "confidence": "中",
+  "aliases": [
+   "droggol",
+   "droggol-themes",
+   "droggol-theme",
+   "droggo-theme",
+   "droggol-theme-prime"
+  ],
+  "note": null
+ },
+ {
+  "rank": 21,
+  "id": "stimulsoft",
+  "key": "stimulsoft",
+  "name": "Stimulsoft",
+  "type": "company",
+  "industry": "Developer tools & libraries",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://stimulsoft.com",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "stimulsoft",
+   "stimulsoft-company"
+  ],
+  "note": null
+ },
+ {
+  "rank": 22,
+  "id": "oreilly",
+  "key": "oreilly",
+  "name": "O'Reilly Media",
+  "type": "company",
+  "industry": "Publishing & education",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://www.oreilly.com",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "oreilly",
+   "o-reilly",
+   "o-reilly-media",
+   "oreilly-media"
+  ],
+  "note": null
+ },
+ {
+  "rank": 23,
+  "id": "keyauth",
+  "key": "keyauth",
+  "name": "KeyAuth LLC",
+  "type": "company",
+  "industry": "Security tools & training",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://keyauth.cc",
+  "evidence_basis": "確認",
+  "confidence": "中",
+  "aliases": [
+   "keyauth",
+   "keyuth"
+  ],
+  "note": null
+ },
+ {
+  "rank": 24,
+  "id": "laravel",
+  "key": "laravel",
+  "name": "Laravel LLC",
+  "type": "company",
+  "industry": "Developer tools & libraries",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://laravel.com",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "laravel",
+   "laravel-nova"
+  ],
+  "note": null
+ },
+ {
+  "rank": 25,
+  "id": "amazon",
+  "key": "amazon",
+  "name": "Amazon",
+  "type": "company",
+  "industry": "E-commerce & retail",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://www.amazon.com",
+  "evidence_basis": "確認",
+  "confidence": "中",
+  "aliases": [
+   "amazon",
+   "amazon-publishing",
+   "amazon.com",
+   "amazon-web-services",
+   "amazon-content-services"
+  ],
+  "note": "Combines Amazon.com, Amazon Publishing, Amazon Web Services and related entities."
+ },
+ {
+  "rank": 26,
+  "id": "offensivesecurity",
+  "key": "offensivesecurity",
+  "name": "Offensive Security",
+  "type": "company",
+  "industry": "Security tools & training",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://www.offsec.com",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "offensivesecurity",
+   "offensive-security"
+  ],
+  "note": null
+ },
+ {
+  "rank": 27,
+  "id": "paytm",
+  "key": "paytm",
+  "name": "Paytm",
+  "type": "company",
+  "industry": "Finance & fintech",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://paytm.com",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "paytm",
+   "paytmmall"
+  ],
+  "note": null
+ },
+ {
+  "rank": 28,
+  "id": "hackerrank",
+  "key": "hackerrank",
+  "name": "HackerRank",
+  "type": "company",
+  "industry": "Hiring & skills assessment",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://www.hackerrank.com",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "hackerrank",
+   "hakerrank"
+  ],
+  "note": null
+ },
+ {
+  "rank": 29,
+  "id": "inspireui",
+  "key": "inspireui",
+  "name": "InspireUI",
+  "type": "company",
+  "industry": "Software & apps",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://inspireui.com",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "inspireui",
+   "inpireui"
+  ],
+  "note": null
+ },
+ {
+  "rank": 30,
+  "id": "outfit",
+  "key": "outfit",
+  "name": "Outfit7",
+  "type": "company",
+  "industry": "Games & game assets",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://outfit7.com",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "outfit7",
+   "outfit-7-limited",
+   "out-fit"
+  ],
+  "note": null
+ },
+ {
+  "rank": 31,
+  "id": "poki",
+  "key": "poki",
+  "name": "Poki",
+  "type": "company",
+  "industry": "Games & game assets",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://poki.com",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "poki"
+  ],
+  "note": null
+ },
+ {
+  "rank": 32,
+  "id": "testdome",
+  "key": "testdome",
+  "name": "TestDome",
+  "type": "company",
+  "industry": "Hiring & skills assessment",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://www.testdome.com",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "testdome",
+   "testdome2",
+   "testdome1"
+  ],
+  "note": null
+ },
+ {
+  "rank": 33,
+  "id": "yworks",
+  "key": "yworks",
+  "name": "yWorks GmbH",
+  "type": "company",
+  "industry": "Developer tools & libraries",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://www.yworks.com",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "yworks",
+   "yfiles",
+   "yfiless"
+  ],
+  "note": null
+ },
+ {
+  "rank": 34,
+  "id": "portswigger",
+  "key": "portswigger",
+  "name": "PortSwigger (Burp Suite)",
+  "type": "company",
+  "industry": "Security tools & training",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://portswigger.net",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "portswigger",
+   "burpsuite",
+   "burp-suite"
+  ],
+  "note": null
+ },
+ {
+  "rank": 35,
+  "id": "adobe",
+  "key": "adobe",
+  "name": "Adobe",
+  "type": "company",
+  "industry": "Software & apps",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://www.adobe.com",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "adobe",
+   "adobe-systems"
+  ],
+  "note": null
+ },
+ {
+  "rank": 36,
+  "id": "microsoft",
+  "key": "microsoft",
+  "name": "Microsoft",
+  "type": "company",
+  "industry": "Software & apps",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://www.microsoft.com/en-us/about",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "microsoft",
+   "microsoft-osg",
+   "microsoftwindows",
+   "microsoftosg"
+  ],
+  "note": "Mojang Studios (Minecraft) is listed separately."
+ },
+ {
+  "rank": 37,
+  "id": "nexteer",
+  "key": "nexteer",
+  "name": "Nexteer Automotive",
+  "type": "company",
+  "industry": "Automotive & healthcare",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://www.nexteer.com",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "nexteer"
+  ],
+  "note": null
+ },
+ {
+  "rank": 38,
+  "id": "hackthebox",
+  "key": "hackthebox",
+  "name": "Hack The Box",
+  "type": "company",
+  "industry": "Security tools & training",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://www.hackthebox.com",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "hack-the-box",
+   "hackthebox"
+  ],
+  "note": null
+ },
+ {
+  "rank": 39,
+  "id": "bmo",
+  "key": "bmo",
+  "name": "BMO Financial Group",
+  "type": "company",
+  "industry": "Finance & fintech",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://www.bmo.com",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "bmo"
+  ],
+  "note": null
+ },
+ {
+  "rank": 40,
+  "id": "hexrays",
+  "key": "hexrays",
+  "name": "Hex-Rays",
+  "type": "company",
+  "industry": "Security tools & training",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://hex-rays.com",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "hex-rays",
+   "hexrays",
+   "hex-ray"
+  ],
+  "note": null
+ },
+ {
+  "rank": 41,
+  "id": "mcgrawhill",
+  "key": "mcgrawhill",
+  "name": "McGraw Hill",
+  "type": "company",
+  "industry": "Publishing & education",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://www.mheducation.com",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "mcgraw-hill",
+   "mcgrawhill",
+   "mcgraw-hill-education",
+   "mcgraw-hill-india",
+   "mcraw-hill"
+  ],
+  "note": null
+ },
+ {
+  "rank": 42,
+  "id": "thedataincubator",
+  "key": "thedataincubator",
+  "name": "The Data Incubator",
+  "type": "company",
+  "industry": "Publishing & education",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://www.thedataincubator.com",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "the-data-incubator",
+   "dataincubator"
+  ],
+  "note": null
+ },
+ {
+  "rank": 43,
+  "id": "digiturk",
+  "key": "digiturk",
+  "name": "Digiturk",
+  "type": "company",
+  "industry": "Media, sports & broadcasting",
+  "parent": "beIN Media Group",
+  "parent_url": "https://www.beinmediagroup.com/article/acquisition-digiturk-bein-media-group-completed/",
+  "parent_id": null,
+  "related_id": "beinsports",
+  "website": "https://www.digiturk.com.tr",
+  "evidence_basis": "推論",
+  "confidence": "中",
+  "aliases": [
+   "digiturk"
+  ],
+  "note": "beIN Sports is listed separately."
+ },
+ {
+  "rank": 44,
+  "id": "rootme",
+  "key": "rootme",
+  "name": "Root-Me (foundation)",
+  "type": "nonprofit",
+  "industry": "Security tools & training",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://www.root-me.org",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "root-me",
+   "rootme"
+  ],
+  "note": null
+ },
+ {
+  "rank": 45,
+  "id": "alianza",
+  "key": "alianza",
+  "name": "Alianza contra la Piratería de Televisión Paga",
+  "type": "trade association",
+  "industry": "Media, sports & broadcasting",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://www.nagra.com/leading-pay-tv-companies-latin-america-announce-alliance-combat-piracy-natpe-2013",
+  "evidence_basis": "確認",
+  "confidence": "中",
+  "aliases": [
+   "alianza",
+   "nagravision",
+   "nagra"
+  ],
+  "note": "An anti-piracy trade association. Its notices were filed by the agent NAGRA on its behalf."
+ },
+ {
+  "rank": 46,
+  "id": "discoverycommunications",
+  "key": "discoverycommunications",
+  "name": "Discovery Communications (Warner Bros. Discovery)",
+  "type": "company",
+  "industry": "Media, sports & broadcasting",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://wbd.com",
+  "evidence_basis": "確認",
+  "confidence": "中",
+  "aliases": [
+   "nagravision",
+   "nagra"
+  ],
+  "note": "Notices were filed by the agent NAGRA on behalf of Discovery Communications."
+ },
+ {
+  "rank": 47,
+  "id": "atharva",
+  "key": "atharva",
+  "name": "Atharva System",
+  "type": "company",
+  "industry": "Software & apps",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://apps.odoo.com",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "atharva"
+  ],
+  "note": null
+ },
+ {
+  "rank": 48,
+  "id": "meesho",
+  "key": "meesho",
+  "name": "Meesho",
+  "type": "company",
+  "industry": "E-commerce & retail",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://www.meesho.com",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "meesho"
+  ],
+  "note": null
+ },
+ {
+  "rank": 49,
+  "id": "vuplex",
+  "key": "vuplex",
+  "name": "Vuplex, Inc.",
+  "type": "company",
+  "industry": "Developer tools & libraries",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://vuplex.com",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "vuplex"
+  ],
+  "note": null
+ },
+ {
+  "rank": 50,
+  "id": "taketwo",
+  "key": "taketwo",
+  "name": "Take-Two Interactive",
+  "type": "company",
+  "industry": "Games & game assets",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://www.take2games.com",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "take-two",
+   "take-two-interactive",
+   "take-two-legal-action"
+  ],
+  "note": "Includes notices filed under subsidiary names such as Rockstar Games."
+ },
+ {
+  "rank": 51,
+  "id": "fonticons",
+  "key": "fonticons",
+  "name": "Fonticons, Inc. (Font Awesome)",
+  "type": "company",
+  "industry": "Fonts & design",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://fontawesome.com",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "fonticons",
+   "fontawesome",
+   "fonticons-npm",
+   "font-awesome"
+  ],
+  "note": null
+ },
+ {
+  "rank": 52,
+  "id": "openinside",
+  "key": "openinside",
+  "name": "Openinside W.L.L.",
+  "type": "company",
+  "industry": "Software & apps",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://www.open-inside.com/aboutus",
+  "evidence_basis": "確認",
+  "confidence": "中",
+  "aliases": [
+   "open-inside",
+   "openinside",
+   "openside"
+  ],
+  "note": null
+ },
+ {
+  "rank": 53,
+  "id": "wechat",
+  "key": "wechat",
+  "name": "Tencent (WeChat)",
+  "type": "company",
+  "industry": "Internet platforms",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://www.tencent.com",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "wechat"
+  ],
+  "note": null
+ },
+ {
+  "rank": 54,
+  "id": "cengage",
+  "key": "cengage",
+  "name": "Cengage Learning",
+  "type": "company",
+  "industry": "Publishing & education",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://www.cengage.com",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "cengage",
+   "cengagelearning",
+   "cengage-learning"
+  ],
+  "note": null
+ },
+ {
+  "rank": 55,
+  "id": "capitalone",
+  "key": "capitalone",
+  "name": "Capital One",
+  "type": "company",
+  "industry": "Finance & fintech",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://www.capitalone.com",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "capitalone",
+   "capital-one"
+  ],
+  "note": null
+ },
+ {
+  "rank": 56,
+  "id": "mobiscroll",
+  "key": "mobiscroll",
+  "name": "Mobiscroll (Acid Media LLC)",
+  "type": "company",
+  "industry": "Developer tools & libraries",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://mobiscroll.com",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "mobiscroll"
+  ],
+  "note": null
+ },
+ {
+  "rank": 57,
+  "id": "amasty",
+  "key": "amasty",
+  "name": "Amasty (Softonomika LLC)",
+  "type": "company",
+  "industry": "Software & apps",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://amasty.com",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "amasty"
+  ],
+  "note": null
+ },
+ {
+  "rank": 58,
+  "id": "broadcom",
+  "key": "broadcom",
+  "name": "Broadcom",
+  "type": "company",
+  "industry": "Hardware & semiconductors",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://www.broadcom.com",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "broadcom"
+  ],
+  "note": null
+ },
+ {
+  "rank": 59,
+  "id": "opsive",
+  "key": "opsive",
+  "name": "Opsive, LLC",
+  "type": "company",
+  "industry": "Games & game assets",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://opsive.com",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "opsive"
+  ],
+  "note": null
+ },
+ {
+  "rank": 60,
+  "id": "codesignal",
+  "key": "codesignal",
+  "name": "CodeSignal",
+  "type": "company",
+  "industry": "Hiring & skills assessment",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://codesignal.com",
+  "evidence_basis": "推論",
+  "confidence": "中",
+  "aliases": [
+   "codesignal"
+  ],
+  "note": null
+ },
+ {
+  "rank": 61,
+  "id": "crunchyroll",
+  "key": "crunchyroll",
+  "name": "Crunchyroll, LLC",
+  "type": "company",
+  "industry": "Media, sports & broadcasting",
+  "parent": "Sony",
+  "parent_url": "https://www.sonypictures.com/corp/press_releases/2022/0301",
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://www.crunchyroll.com",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "crunchyroll",
+   "crunchyroll-npm"
+  ],
+  "note": "Many notices were filed by agents on Crunchyroll's behalf."
+ },
+ {
+  "rank": 62,
+  "id": "unity",
+  "key": "unity",
+  "name": "Unity Technologies",
+  "type": "company",
+  "industry": "Developer tools & libraries",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://unity.com",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "unity"
+  ],
+  "note": null
+ },
+ {
+  "rank": 63,
+  "id": "vector",
+  "key": "vector",
+  "name": "Vector Informatik GmbH",
+  "type": "company",
+  "industry": "Automotive & healthcare",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://www.vector.com",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "vector"
+  ],
+  "note": null
+ },
+ {
+  "rank": 64,
+  "id": "unisoc",
+  "key": "unisoc",
+  "name": "UNISOC",
+  "type": "company",
+  "industry": "Hardware & semiconductors",
+  "parent": "New Tsinghua Unigroup",
+  "parent_url": "https://www.unisoc.com/en/about/company-info",
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://www.unisoc.com",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "unisoc",
+   "unisoc-technologies"
+  ],
+  "note": null
+ },
+ {
+  "rank": 65,
+  "id": "adp",
+  "key": "adp",
+  "name": "ADP",
+  "type": "company",
+  "industry": "IT & business services",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://www.adp.com",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "adp"
+  ],
+  "note": null
+ },
+ {
+  "rank": 66,
+  "id": "laliga",
+  "key": "laliga",
+  "name": "LaLiga (Liga Nacional de Fútbol Profesional)",
+  "type": "company",
+  "industry": "Media, sports & broadcasting",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://www.laliga.com",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "laliga",
+   "laligatv"
+  ],
+  "note": null
+ },
+ {
+  "rank": 67,
+  "id": "metaquotes",
+  "key": "metaquotes",
+  "name": "MetaQuotes",
+  "type": "company",
+  "industry": "Finance & fintech",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://www.metaquotes.net",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "metaquotes"
+  ],
+  "note": null
+ },
+ {
+  "rank": 68,
+  "id": "dmkpress",
+  "key": "dmkpress",
+  "name": "DMK Press",
+  "type": "company",
+  "industry": "Publishing & education",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://dmkpress.com",
+  "evidence_basis": "推論",
+  "confidence": "中",
+  "aliases": [
+   "dmkpress",
+   "dmk-press"
+  ],
+  "note": null
+ },
+ {
+  "rank": 69,
+  "id": "optum",
+  "key": "optum",
+  "name": "Optum",
+  "type": "company",
+  "industry": "Automotive & healthcare",
+  "parent": "UnitedHealth Group",
+  "parent_url": "https://www.unitedhealthgroup.com/uhg/businesses.html",
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://www.optum.com",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "optum"
+  ],
+  "note": null
+ },
+ {
+  "rank": 70,
+  "id": "parallels",
+  "key": "parallels",
+  "name": "Parallels",
+  "type": "company",
+  "industry": "Software & apps",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://www.parallels.com",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "parallels"
+  ],
+  "note": null
+ },
+ {
+  "rank": 71,
+  "id": "tsmc",
+  "key": "tsmc",
+  "name": "TSMC",
+  "type": "company",
+  "industry": "Hardware & semiconductors",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://www.tsmc.com",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "tsmc"
+  ],
+  "note": null
+ },
+ {
+  "rank": 72,
+  "id": "genshinimpact",
+  "key": "genshinimpact",
+  "name": "miHoYo (Genshin Impact)",
+  "type": "company",
+  "industry": "Games & game assets",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://www.hoyoverse.com",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "genshin-impact",
+   "geshin-impact",
+   "geshin.impact"
+  ],
+  "note": null
+ },
+ {
+  "rank": 73,
+  "id": "tmobile",
+  "key": "tmobile",
+  "name": "T-Mobile USA, Inc.",
+  "type": "company",
+  "industry": "Telecom",
+  "parent": "Deutsche Telekom",
+  "parent_url": "https://www.telekom.com/en/about-us/worldwide/t-mobile-usa",
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://www.t-mobile.com",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "tmobile"
+  ],
+  "note": null
+ },
+ {
+  "rank": 74,
+  "id": "astro",
+  "key": "astro",
+  "name": "Astro (MEASAT Broadcast Network Systems)",
+  "type": "company",
+  "industry": "Media, sports & broadcasting",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://www.astro.com.my",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "astro"
+  ],
+  "note": null
+ },
+ {
+  "rank": 75,
+  "id": "incredibox",
+  "key": "incredibox",
+  "name": "So Far So Good (Incredibox)",
+  "type": "company",
+  "industry": "Games & game assets",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://www.incredibox.com",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "incredibox"
+  ],
+  "note": null
+ },
+ {
+  "rank": 76,
+  "id": "siambooks",
+  "key": "siambooks",
+  "name": "SIAM (Society for Industrial and Applied Mathematics)",
+  "type": "nonprofit",
+  "industry": "Publishing & education",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://www.siam.org/publications/books/",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "siam-books",
+   "siambooks"
+  ],
+  "note": "File names use 'Siam Books'. The web domains in the notices belong to SIAM."
+ },
+ {
+  "rank": 77,
+  "id": "epicgames",
+  "key": "epicgames",
+  "name": "Epic Games",
+  "type": "company",
+  "industry": "Games & game assets",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://www.epicgames.com",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "epicgames",
+   "epic-games"
+  ],
+  "note": null
+ },
+ {
+  "rank": 78,
+  "id": "techmahindra",
+  "key": "techmahindra",
+  "name": "Tech Mahindra",
+  "type": "company",
+  "industry": "IT & business services",
+  "parent": "Mahindra Group",
+  "parent_url": "https://www.techmahindra.com/about-us/",
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://www.techmahindra.com",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "tech-mahindra",
+   "techmahindra",
+   "techmhindra"
+  ],
+  "note": null
+ },
+ {
+  "rank": 79,
+  "id": "ibm",
+  "key": "ibm",
+  "name": "IBM",
+  "type": "company",
+  "industry": "Software & apps",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://www.ibm.com",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "ibm"
+  ],
+  "note": null
+ },
+ {
+  "rank": 80,
+  "id": "beinsports",
+  "key": "beinsports",
+  "name": "beIN Sports (beIN Media Group)",
+  "type": "company",
+  "industry": "Media, sports & broadcasting",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": "digiturk",
+  "website": "https://www.beinsports.com",
+  "evidence_basis": "推論",
+  "confidence": "中",
+  "aliases": [
+   "beinsports",
+   "bein-sports"
+  ],
+  "note": "Digiturk is listed separately."
+ },
+ {
+  "rank": 81,
+  "id": "comcast",
+  "key": "comcast",
+  "name": "Comcast",
+  "type": "company",
+  "industry": "Telecom",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://corporate.comcast.com",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "comcast"
+  ],
+  "note": "Sky Italia is listed separately."
+ },
+ {
+  "rank": 82,
+  "id": "rusherhack",
+  "key": "rusherhack",
+  "name": "Rusher Development LLC (RusherHack)",
+  "type": "company",
+  "industry": "Games & game assets",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://rusherhack.org",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "rusherhack"
+  ],
+  "note": null
+ },
+ {
+  "rank": 83,
+  "id": "whmcs",
+  "key": "whmcs",
+  "name": "WHMCS Ltd",
+  "type": "company",
+  "industry": "Software & apps",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://www.whmcs.com",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "whmcs",
+   "whmcsltd",
+   "whmcs-ltd",
+   "whmcsservices"
+  ],
+  "note": null
+ },
+ {
+  "rank": 84,
+  "id": "bendingspoons",
+  "key": "bendingspoons",
+  "name": "Bending Spoons",
+  "type": "company",
+  "industry": "Software & apps",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://bendingspoons.com",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "bendingspoons",
+   "bending-spoons",
+   "bendingspoon"
+  ],
+  "note": null
+ },
+ {
+  "rank": 85,
+  "id": "longrise",
+  "key": "longrise",
+  "name": "Longrise (Shenzhen Longrise Science & Technology)",
+  "type": "company",
+  "industry": "Software & apps",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://gitee.com/longrise",
+  "evidence_basis": "確認",
+  "confidence": "中",
+  "aliases": [
+   "longrise"
+  ],
+  "note": null
+ },
+ {
+  "rank": 86,
+  "id": "flussonic",
+  "key": "flussonic",
+  "name": "Flussonic (Erlyvideo LLC)",
+  "type": "company",
+  "industry": "Software & apps",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://flussonic.com",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "flussonic"
+  ],
+  "note": null
+ },
+ {
+  "rank": 87,
+  "id": "cisco",
+  "key": "cisco",
+  "name": "Cisco",
+  "type": "company",
+  "industry": "Hardware & semiconductors",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://www.cisco.com",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "cisco"
+  ],
+  "note": null
+ },
+ {
+  "rank": 88,
+  "id": "bytedance",
+  "key": "bytedance",
+  "name": "ByteDance",
+  "type": "company",
+  "industry": "Internet platforms",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://www.bytedance.com",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "bytedance",
+   "bytedance-npm"
+  ],
+  "note": null
+ },
+ {
+  "rank": 89,
+  "id": "fontdata",
+  "key": "fontdata",
+  "name": "Mark Simonson Studio",
+  "type": "company",
+  "industry": "Fonts & design",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://www.marksimonson.com",
+  "evidence_basis": "確認",
+  "confidence": "中",
+  "aliases": [
+   "fontdata"
+  ],
+  "note": "Notices were filed by the agent FontData on behalf of Mark Simonson Studio."
+ },
+ {
+  "rank": 90,
+  "id": "bcci",
+  "key": "bcci",
+  "name": "BCCI / IPL (Viacom18)",
+  "type": "sports organization",
+  "industry": "Media, sports & broadcasting",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://www.iplt20.com",
+  "evidence_basis": "推論",
+  "confidence": "中",
+  "aliases": [
+   "bcci"
+  ],
+  "note": "Notices were filed by agents on behalf of BCCI / IPL. The broadcast rights holder Viacom18 is named in some of them."
+ },
+ {
+  "rank": 91,
+  "id": "manning",
+  "key": "manning",
+  "name": "Manning Publications",
+  "type": "company",
+  "industry": "Publishing & education",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://www.manning.com",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "manning",
+   "manning-publications",
+   "manningpublications"
+  ],
+  "note": null
+ },
+ {
+  "rank": 92,
+  "id": "maldevacademy",
+  "key": "maldevacademy",
+  "name": "Maldev Academy Inc.",
+  "type": "company",
+  "industry": "Security tools & training",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://maldevacademy.com",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "maldev-academy",
+   "maldevacademy"
+  ],
+  "note": null
+ },
+ {
+  "rank": 93,
+  "id": "pottermore",
+  "key": "pottermore",
+  "name": "Pottermore (Wizarding World Digital)",
+  "type": "company",
+  "industry": "Media, sports & broadcasting",
+  "parent": "Warner Bros. Discovery",
+  "parent_url": "https://www.harrypotter.com/terms/terms-row",
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://www.wizardingworld.com",
+  "evidence_basis": "確認",
+  "confidence": "中",
+  "aliases": [
+   "pottermore",
+   "attributor"
+  ],
+  "note": "Combines Pottermore and Wizarding World Digital notices, some of them filed by an agent."
+ },
+ {
+  "rank": 94,
+  "id": "coppel",
+  "key": "coppel",
+  "name": "Coppel",
+  "type": "company",
+  "industry": "E-commerce & retail",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://www.coppel.com",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "coppel"
+  ],
+  "note": null
+ },
+ {
+  "rank": 95,
+  "id": "manthe",
+  "key": "manthe",
+  "name": "Manthe Industries, LLC",
+  "type": "company",
+  "industry": "E-commerce & retail",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://vape.gg",
+  "evidence_basis": "確認",
+  "confidence": "中",
+  "aliases": [
+   "manthe",
+   "manthe-industries"
+  ],
+  "note": null
+ },
+ {
+  "rank": 96,
+  "id": "mpa",
+  "key": "mpa",
+  "name": "Motion Picture Association",
+  "type": "trade association",
+  "industry": "Media, sports & broadcasting",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://www.motionpictures.org",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "mpa"
+  ],
+  "note": null
+ },
+ {
+  "rank": 97,
+  "id": "skyitalia",
+  "key": "skyitalia",
+  "name": "Sky Italia S.r.l.",
+  "type": "company",
+  "industry": "Media, sports & broadcasting",
+  "parent": "Comcast (via Sky Group)",
+  "parent_url": "https://www.skygroup.sky/about-us",
+  "parent_id": "comcast",
+  "related_id": null,
+  "website": "https://www.sky.it",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "sky-italia",
+   "skyitalia",
+   "skyitaliasrl",
+   "sky-italia-srl"
+  ],
+  "note": "Notices were filed by an agent on behalf of Sky Italia."
+ },
+ {
+  "rank": 98,
+  "id": "virtualhere",
+  "key": "virtualhere",
+  "name": "VirtualHere Pty Ltd",
+  "type": "company",
+  "industry": "Software & apps",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://www.virtualhere.com",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "virtualhere"
+  ],
+  "note": null
+ },
+ {
+  "rank": 99,
+  "id": "ajtek",
+  "key": "ajtek",
+  "name": "AJ Tek Corporation",
+  "type": "company",
+  "industry": "Software & apps",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://ajtek.ca",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "ajtek",
+   "aj-tek"
+  ],
+  "note": null
+ },
+ {
+  "rank": 100,
+  "id": "siliconlabs",
+  "key": "siliconlabs",
+  "name": "Silicon Labs",
+  "type": "company",
+  "industry": "Hardware & semiconductors",
+  "parent": null,
+  "parent_url": null,
+  "parent_id": null,
+  "related_id": null,
+  "website": "https://www.silabs.com",
+  "evidence_basis": "確認",
+  "confidence": "高",
+  "aliases": [
+   "siliconlabs",
+   "silicon-labs"
+  ],
+  "note": null
+ }
+]

@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import Chart from '../../components/Chart.astro';
+import Events from '../../components/Events.astro';
+import { YEARS, Y1, yearly, lastShort, validation } from '../../lib/data.mjs';
+import { heatViews, yearlyView, yearlyTitle } from '../../lib/views.mjs';
+import { n0 } from '../../lib/fmt.mjs';
+---
+<Base title="Timeline" description={`Takedown notices published in github/dmca by year and month, ${YEARS[0]}–${Y1}.`}>
+  <h1>Timeline</h1>
+  <p class="lede">Notices by year and month, {YEARS[0]}–{Y1}. The month is the date in the file name, which is the day GitHub published the notice.</p>
+  <Chart id="timeline-heatmap" title={`Notices per month, ${YEARS[0]}–${Y1} (${Y1} through ${lastShort})`} views={heatViews({ both: true, id: 'tl' })} headingLevel={2} />
+  <p class="small muted">Monthly notice counts match GitHub's official monthly CSV (<a href="https://github.com/github/transparency">github/transparency</a>) exactly in {validation.exact} of {validation.months} months ({validation.first} to {validation.last}); the largest difference is {validation.maxdiff}. <a href="/method/#validation">Validation</a></p>
+  <Events />
+  <h2>Notices per year</h2>
+  <Chart id="timeline-yearly" title={yearlyTitle} views={[yearlyView()]} />
+  <ul class="cards">
+    {yearly.map((y) => <li><a href={`/timeline/${y.year}/`}>{y.year}{y.year === Y1 ? ` (through ${lastShort})` : ''}</a><br /><span class="small muted">{n0(y.notice)} notices</span></li>)}
+  </ul>
+</Base>
