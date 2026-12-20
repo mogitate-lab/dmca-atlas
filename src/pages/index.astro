@@ -16,21 +16,21 @@ const indBars = {
 ---
 <Base title={SITE.name} description={`An index of the ${n0(summary.notices)} DMCA takedown notices GitHub published in github/dmca from 2011 to 2026, by claimant, year and industry. Independent of GitHub.`} ogTitle={`${SITE.name}: ${SITE.tagline}`}>
   <h1>{SITE.name}</h1>
-  <p class="lede">{SITE.tagline}. An index of the DMCA takedown notices that GitHub has published in its <a href={SITE.dmcaRepo}>github/dmca</a> repository, grouped by the name of the claimant. This site is independent and not affiliated with GitHub.</p>
+  <p class="lede">{SITE.tagline}. An index of the DMCA takedown notices that GitHub has published in its <a href={SITE.dmcaRepo}>github/dmca</a> repository, grouped by claimant.</p>
 
   <ul class="stats" aria-label="Key figures">
     <li class="stat"><b>{n0(summary.notices)}</b><span>takedown notices published</span></li>
-    <li class="stat"><b>{n0(other)}</b><span>counter notices ({n0(summary.counter)}), retractions ({n0(summary.retraction)}) and reversals ({n0(summary.reversal)})</span></li>
+    <li class="stat"><b>{n0(other)}</b><span>related filings: {n0(summary.counter)} counter notices, {n0(summary.retraction)} retractions, {n0(summary.reversal)} reversals</span></li>
     <li class="stat"><b>~{n0(Math.round(summary.names / 100) * 100)}</b><span>claimant names after merging spelling variants (only the top 100 are checked by hand)</span></li>
-    <li class="stat"><b>2011–{Y1}</b><span>file dates, through {lastShort}, {Y1}</span></li>
+    <li class="stat"><b>2011–{Y1}</b><span>Notices dated Jan 27, 2011 to {lastShort}, {Y1}</span></li>
   </ul>
-  <p class="small muted">Claimant names come from GitHub's file names and are merged by a script; <a href="/method/">how the numbers are counted</a>.</p>
+  <p class="small muted">Claimant names come from GitHub's file names and are merged by a script. <a href="/method/">See how the numbers are counted.</a></p>
 
   <h2>Notices per year</h2>
   <Chart id="notices-per-year" title={yearlyTitle} views={[yearlyView()]} />
 
   <h2>Claimants</h2>
-  <Chart id="top-claimants" title={`Top 15 claimants by number of notices, ${YEARS[0]}–${Y1}`} sub={`Named claimants: ${n0(summary.named_claimants)} organizations, ${n0(summary.named_notices)} notices (${pct(summary.named_notices, summary.notices)} of all)`} views={[topView(15)]} />
+  <Chart id="top-claimants" title={`Top 15 claimants by number of notices, ${YEARS[0]}–${Y1}`} sub={`Top ${n0(summary.named_claimants)} claimants: ${n0(summary.named_notices)} notices (${pct(summary.named_notices, summary.notices)} of all)`} views={[topView(15)]} />
   <p><a href="/claimants/">All 100 named claimants, with search and filters</a></p>
 
   <h2>Timeline</h2>
@@ -42,6 +42,6 @@ const indBars = {
   <p><a href="/industries/">Industries, by year</a></p>
 
   <h2>Not shown by name</h2>
-  <p>{n0(groups.individuals.n)} notices come from individuals and unidentified products and are shown only as one combined line. {n0(groups.other.n)} notices come from other claimants that are not among the top 100 ({n0(groups.other.names)} names, not listed). {n0(groups.unattributed.n)} notices carry a generic file name, so no claimant could be read from them.</p>
+  <p>{n0(groups.individuals.n)} notices were filed by individuals or under product names with no identifiable owner and are shown only as one combined line. {n0(groups.other.n)} notices come from {n0(groups.other.names)} other claimants outside the top 100, which are not listed by name. {n0(groups.unattributed.n)} notices carry a generic file name, so no claimant could be read from them.</p>
   <p><a href="/method/">How these numbers are counted</a> · <a href="/about/">Sources, licenses and corrections</a></p>
 </Base>

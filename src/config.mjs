@@ -4,7 +4,7 @@ const env = (typeof process !== 'undefined' ? process.env : {}) || {};
 
 export const SITE = {
   name: 'DMCA Atlas',
-  tagline: 'Who requests code takedowns on GitHub, 2011\u20132026',
+  tagline: 'Who files DMCA takedowns on GitHub, 2011\u20132026',
   // Public URL of the site. Not registered yet. Env: SITE_URL
   siteUrl: env.SITE_URL || 'https://dmca-atlas.pages.dev',
   // Public repository. Env: REPO_URL

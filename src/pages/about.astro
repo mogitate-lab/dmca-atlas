@@ -4,11 +4,11 @@ import { SITE } from '../config.mjs';
 import { summary } from '../lib/data.mjs';
 const gc = SITE.goatcounterCode;
 ---
-<Base title="Sources, licenses and corrections" description="Data sources and attribution, licenses, relationship to GitHub, how to request a correction, and what the site measures.">
+<Base title="Sources, licenses and corrections" description="Data sources and attribution, licenses, relationship to GitHub, how to request a correction, and what visitor analytics are collected.">
   <h1>Sources, licenses and corrections</h1>
 
   <h2 id="independent">Relationship to GitHub</h2>
-  <p>{SITE.name} is an index of the takedown notices that GitHub publishes in its public <a href={SITE.dmcaRepo}>github/dmca</a> repository. <b>Not affiliated with, endorsed by, or sponsored by GitHub.</b> GitHub is a trademark of GitHub, Inc.; the name is used here only to describe where the data comes from. Claimant names are shown as they appear in the published notices, to identify who sent them.</p>
+  <p>{SITE.name} is an index of the takedown notices that GitHub publishes in its public <a href={SITE.dmcaRepo}>github/dmca</a> repository. <b>It is not affiliated with, endorsed by, or sponsored by GitHub.</b> GitHub is a trademark of GitHub, Inc.; the name is used here only to describe where the data comes from. Claimant names are taken from the notices' file names, with spelling variants merged, to identify who sent them.</p>
 
   <h2 id="sources">Data sources</h2>
   <ol class="notes">
@@ -27,7 +27,7 @@ const gc = SITE.goatcounterCode;
   <h2 id="corrections">Corrections</h2>
   <p>To report a wrong name, count, merge, industry or parent-company link, or to ask for a change to how an organization is shown, <a href={SITE.issuesUrl}>open an issue on GitHub</a>{SITE.repoIsPlaceholder && <span class="ph"> (placeholder URL: <code>{SITE.issuesUrl}</code>; the real repository is not set yet)</span>}. Issues are public, so do not post private information in them. Please include the page address and what should change.</p>
 
-  <h2 id="analytics">Measurement</h2>
+  <h2 id="analytics">Analytics</h2>
   {gc ? (
     <p>This site uses <a href="https://www.goatcounter.com">GoatCounter</a>, a privacy-friendly counter that sets no cookies and does not identify individual visitors. It records the page visited, the referring site, and coarse browser and screen-size information. It also records anonymous event names: a claimant search was used, a filter was used, a chart image was saved, a data table was opened, "View on GitHub" was clicked. Search words and other text you type are not sent.</p>
   ) : (
